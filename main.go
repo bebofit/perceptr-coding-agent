@@ -41,7 +41,7 @@ func main() {
 
 	model := os.Getenv("AI_CODER_MODEL")
 	if model == "" {
-		model = "claude-sonnet-4-20250514"
+		model = "claude-sonnet-5"
 	}
 
 	client := NewClient(apiKey, model)

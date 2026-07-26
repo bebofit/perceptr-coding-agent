@@ -15,11 +15,14 @@ const apiURL = "https://api.anthropic.com/v1/messages"
 // ──────────────────────────────────────────────
 
 type ContentBlock struct {
-	Type  string          `json:"type"`
-	Text  string          `json:"text,omitempty"`
-	ID    string          `json:"id,omitempty"`
-	Name  string          `json:"name,omitempty"`
-	Input json.RawMessage `json:"input,omitempty"`
+	Type      string          `json:"type"`
+	Text      string          `json:"text,omitempty"`
+	Thinking  *string         `json:"thinking,omitempty"`  // pointer so empty "" is still sent back
+	Signature string          `json:"signature,omitempty"`
+	Data      string          `json:"data,omitempty"` // redacted_thinking
+	ID        string          `json:"id,omitempty"`
+	Name      string          `json:"name,omitempty"`
+	Input     json.RawMessage `json:"input,omitempty"`
 }
 
 type Message struct {
@@ -85,7 +88,7 @@ func NewClient(apiKey, model string) *Client {
 func (c *Client) Send(system string, messages []Message, tools []ToolDef) (*APIResponse, error) {
 	reqBody := APIRequest{
 		Model:     c.Model,
-		MaxTokens: 8192,
+		MaxTokens: 16000, // thinking tokens count toward this limit
 		System:    system,
 		Messages:  messages,
 		Tools:     tools,

@@ -61,7 +61,7 @@ Claude → Done! I created hello.py and verified it works.
 | Env Variable        | Default                    | Description            |
 | ------------------- | -------------------------- | ---------------------- |
 | `ANTHROPIC_API_KEY` | (required)                 | Your Anthropic API key |
-| `AI_CODER_MODEL`    | `claude-sonnet-4-20250514` | Model to use           |
+| `AI_CODER_MODEL`    | `claude-sonnet-5`          | Model to use           |
 
 
 ## How it works
